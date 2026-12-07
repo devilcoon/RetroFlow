@@ -80,7 +80,8 @@ fun LemuroidTopAppBar(
     onUpdateQueryString: (String) -> Unit,
 ) {
     val context = LocalContext.current
-    val topBarColor = BottomAppBarDefaults.containerColor
+    val topBarColor =
+    if (route == MainRoute.SYSTEMS) Color.Transparent else BottomAppBarDefaults.containerColor
 
     TopAppBar(
         title = {
