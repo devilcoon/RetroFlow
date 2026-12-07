@@ -231,10 +231,10 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                             onResetSearchQuery = { mainViewModel.changeQueryString("") },
                         )
                     }
-                    composable(MainRoute.SYSTEMS) {
+                                        composable(MainRoute.SYSTEMS) {
                         MetaSystemsScreen(
                             modifier = Modifier.padding(bottom = padding.calculateBottomPadding()),
-topInset = padding.calculateTopPadding(),,
+                            topInset = padding.calculateTopPadding(),
                             navController = navController,
                             viewModel =
                                 viewModel(
@@ -242,6 +242,10 @@ topInset = padding.calculateTopPadding(),,
                                         MetaSystemsViewModel.Factory(
                                             retrogradeDb,
                                             applicationContext,
+                                        ),
+                                ),
+                        )
+                    },
                                         ),
                                 ),
                         )
