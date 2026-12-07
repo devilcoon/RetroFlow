@@ -233,7 +233,8 @@ class MainActivity : RetrogradeComponentActivity(), BusyActivity {
                     }
                     composable(MainRoute.SYSTEMS) {
                         MetaSystemsScreen(
-                            modifier = Modifier.padding(padding),
+                            modifier = Modifier.padding(bottom = padding.calculateBottomPadding()),
+topInset = padding.calculateTopPadding(),,
                             navController = navController,
                             viewModel =
                                 viewModel(
