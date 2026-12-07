@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -22,12 +23,20 @@ fun LemuroidButtonForeground(
     pressed: State<Boolean>,
     label: (@Composable BoxWithConstraintsScope.() -> Unit),
     icon: (@Composable BoxWithConstraintsScope.() -> Unit),
+    tint: Color? = null,
 ) {
     val theme = LocalLemuroidPadTheme.current
 
+    val fill =
+        if (tint != null) {
+            tint.copy(alpha = if (pressed.value) 1f else 0.7f)
+        } else {
+            theme.foregroundFill(pressed.value)
+        }
+
     GlassSurface(
         modifier = modifier.fillMaxSize().padding(theme.foregroundPadding),
-        fillColor = theme.foregroundFill(pressed.value),
+        fillColor = fill,
         shadowColor = theme.level3Shadow,
         shadowWidth = theme.level3ShadowWidth,
         content = {
@@ -45,12 +54,14 @@ fun LemuroidButtonForeground(
     icon: Int? = null,
     iconScale: Float = 0.5f,
     labelScale: Float = 1.0f,
+    tint: Color? = null,
 ) {
     LemuroidButtonForeground(
         modifier = modifier,
         pressed = pressed,
         label = { LemuroidButtonForegroundLabel(label, labelScale, pressed) },
         icon = { LemuroidButtonForegroundIcon(icon, iconScale, pressed) },
+        tint = tint,
     )
 }
 
