@@ -36,8 +36,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.swordfish.lemuroid.R
@@ -48,13 +48,15 @@ import kotlin.math.absoluteValue
 
 @Composable
 fun MetaSystemsScreen(
-    modifier: Modifier = Modifier topInset: Dp = 0.dp,
+    modifier: Modifier = Modifier,
+    topInset: Dp = 0.dp,
     navController: NavController,
     viewModel: MetaSystemsViewModel,
 ) {
     val metaSystems = viewModel.availableMetaSystems.collectAsState(emptyList())
     MetaSystemsScreen(
-        modifier = modifier topInset = topInset,
+        modifier = modifier,
+        topInset = topInset,
         metaSystems = metaSystems.value,
         onSystemClicked = { navController.navigate("systems/${it.metaSystem.name}") },
     )
@@ -74,7 +76,8 @@ private fun blendedColor(
 
 @Composable
 private fun MetaSystemsScreen(
-    modifier: Modifier = Modifier topInset: Dp = 0.dp,
+    modifier: Modifier = Modifier,
+    topInset: Dp = 0.dp,
     metaSystems: List<MetaSystemInfo>,
     onSystemClicked: (MetaSystemInfo) -> Unit,
 ) {
