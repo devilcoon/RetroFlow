@@ -8,10 +8,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 
@@ -24,29 +27,36 @@ fun LemuroidGameListRow(
     onLongClick: () -> Unit,
     onFavoriteToggle: (Boolean) -> Unit,
 ) {
+    val shape = RoundedCornerShape(16.dp)
+
     Surface(
         modifier =
             modifier
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+                .clip(shape)
                 .wrapContentHeight()
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
                 ),
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
     ) {
         Row(
             modifier =
                 Modifier.padding(
-                    start = 16.dp,
-                    top = 8.dp,
-                    bottom = 8.dp,
-                    end = 16.dp,
+                    start = 10.dp,
+                    top = 10.dp,
+                    bottom = 10.dp,
+                    end = 8.dp,
                 ),
         ) {
             LemuroidSmallGameImage(
                 modifier =
                     Modifier
-                        .width(40.dp)
-                        .height(40.dp)
+                        .width(64.dp)
+                        .height(64.dp)
+                        .clip(RoundedCornerShape(10.dp))
                         .align(Alignment.CenterVertically),
                 game = game,
             )
@@ -54,7 +64,8 @@ fun LemuroidGameListRow(
                 modifier =
                     Modifier
                         .weight(1f)
-                        .padding(start = 8.dp),
+                        .padding(start = 12.dp)
+                        .align(Alignment.CenterVertically),
                 game = game,
             )
             Box(
