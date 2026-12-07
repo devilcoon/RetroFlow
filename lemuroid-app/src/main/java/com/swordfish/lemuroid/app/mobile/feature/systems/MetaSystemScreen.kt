@@ -48,13 +48,13 @@ import kotlin.math.absoluteValue
 
 @Composable
 fun MetaSystemsScreen(
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier topInset: Dp = 0.dp,
     navController: NavController,
     viewModel: MetaSystemsViewModel,
 ) {
     val metaSystems = viewModel.availableMetaSystems.collectAsState(emptyList())
     MetaSystemsScreen(
-        modifier = modifier,
+        modifier = modifier topInset = topInset,
         metaSystems = metaSystems.value,
         onSystemClicked = { navController.navigate("systems/${it.metaSystem.name}") },
     )
@@ -74,7 +74,7 @@ private fun blendedColor(
 
 @Composable
 private fun MetaSystemsScreen(
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier topInset: Dp = 0.dp,
     metaSystems: List<MetaSystemInfo>,
     onSystemClicked: (MetaSystemInfo) -> Unit,
 ) {
@@ -105,7 +105,7 @@ private fun MetaSystemsScreen(
                 },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(topInset + 24.dp))
 
         Text(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
